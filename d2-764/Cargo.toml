@@ -1,0 +1,28 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/chewing_tip_core",
+  "crates/tsfreg",
+  "tip",
+  "xtask"
+]
+
+[workspace.package]
+version = "26.12.764"
+
+[workspace.dependencies]
+chewing = "0.14.0-rc.3"
+embed-resource = "3.0.1"
+interprocess = "2.4.1"
+log = "0.4.29"
+scoped-error = "0.1.0"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+
+[profile.release]
+debug = false
+lto = "thin"
+
+[patch."crates-io"]
+chewing = { git = "https://codeberg.org/chewing/libchewing.git" }
+# chewing = { path = "../libchewing/" }

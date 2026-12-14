@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2025-2026 Chewing Project Authors
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "chewing-preferences"
+version = "26.9.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "chewing_preferences_lib"
+
+[[bin]]
+name = "ChewingPreferences"
+path = "src/main.rs"
+
+[dependencies]
+chewing = "0.14.0-rc.3"
+chewing_tip_core = { path = "../../d2-764/crates/chewing_tip_core" }
+log = "0.4"
+scoped-error = "0.1.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-process = "2"
+toml = "0.9.5"
+windows = { version = "0.61.0", features = [ "Win32_Graphics_DirectWrite", ] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = "s"
+lto = false
+panic = "abort"
+
+[patch."crates-io"]
+chewing = { git = "https://codeberg.org/chewing/libchewing.git", rev = "9856979e4f458b3e155f7345a9f41437a8e5d41c" }
+# chewing = { path = "../libchewing/" }

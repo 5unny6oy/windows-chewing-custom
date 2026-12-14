@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "stable/*"]
+  pull_request:
+    branches: ["main", "stable/*"]
+
+env:
+  CACHE_SERVER: https://cache.nix.qwty.org
+  CACHE_PUB_KEY: qwty-nix-cache-1:Vwy+6/XVxQxkqEq4xfWrz9vCI+95slOCjYNS63+4MK0=
+
+jobs:
+  build:
+    runs-on: fedora-latest
+    name: Build
+    steps:
+      - name: Install dependencies
+        run: |
+         dnf install -y nix
+
+      - uses: actions/checkout@v6
+      
+      - name: Build
+        run: |
+          nix-build --extra-substituters $CACHE_SERVER --extra-trusted-public-keys $CACHE_PUB_KEY 
+
+      - name: Cache result
+        shell: nix-shell -p niks3 --command '{0}'
+        env:
+          API_TOKEN: ${{ secrets.NIX_CACHE_API_TOKEN }}
+        run: |
+          echo "$API_TOKEN" > token
+          niks3 push --server-url $CACHE_SERVER --auth-token-path token ./result

@@ -1,0 +1,82 @@
+{
+  "pins": {
+    "chewing-nix": {
+      "type": "Git",
+      "repository": {
+        "type": "Forgejo",
+        "server": "https://codeberg.org/",
+        "owner": "chewing",
+        "repo": "chewing-nix"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "d7640406ee9f143c8381e020ab5f578e285f1f76",
+      "url": "https://codeberg.org/chewing/chewing-nix/archive/d7640406ee9f143c8381e020ab5f578e285f1f76.tar.gz",
+      "hash": "sha256-9DZvzRf8uG4t6BsF/YrXNIHkoC2tUrfCjjKwzYVnrr0="
+    },
+    "crane": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "ipetkov",
+        "repo": "crane"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v0.24.0",
+      "revision": "32daa78aa882b7a43c508d1d5a5ad18a7968d731",
+      "url": "https://api.github.com/repos/ipetkov/crane/tarball/refs/tags/v0.24.0",
+      "hash": "sha256-lWhBbBvC05/xwivKBBiM2YNizpmgqCgyOIzomvRuwxs="
+    },
+    "nixpkgs": {
+      "type": "Url",
+      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1125912.93a9ed0a8660/nixexprs.tar.zst",
+      "unpack": true,
+      "hash": "sha256-tFvjrdir1xJuUxdmsv+yK9PiZ4IMnFCeT8z0iayTlso="
+    },
+    "rust-overlay": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "oxalica",
+        "repo": "rust-overlay"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "d3fe74269f2a6652437e21e78eb7e83be81f6982",
+      "url": "https://github.com/oxalica/rust-overlay/archive/d3fe74269f2a6652437e21e78eb7e83be81f6982.tar.gz",
+      "hash": "sha256-7eEiezSku3lbZPUOXW8we1a7+xd5axkCQdyI3rzOKjo="
+    },
+    "windows-chewing-editor": {
+      "type": "Git",
+      "repository": {
+        "type": "Forgejo",
+        "server": "https://codeberg.org/",
+        "owner": "chewing",
+        "repo": "windows-chewing-editor"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "4e8f9ca85b33973e819dd44f7e2b5809ea378e52",
+      "url": "https://codeberg.org/chewing/windows-chewing-editor/archive/4e8f9ca85b33973e819dd44f7e2b5809ea378e52.tar.gz",
+      "hash": "sha256-O+q/jYTnCyChqashs2ERxsVDrSTjqZlR0BMPeI82QN8="
+    },
+    "windows-chewing-preferences": {
+      "type": "Git",
+      "repository": {
+        "type": "Forgejo",
+        "server": "https://codeberg.org/",
+        "owner": "chewing",
+        "repo": "windows-chewing-preferences"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "e21ca21dfb695a95facc8e241ad19f1e1e2ec395",
+      "url": "https://codeberg.org/chewing/windows-chewing-preferences/archive/e21ca21dfb695a95facc8e241ad19f1e1e2ec395.tar.gz",
+      "hash": "sha256-/gFj1X4VdQi1xhKsGKpmr2oFtWdrLjDbb7AQL5w3WKc="
+    }
+  },
+  "version": 8
+}
