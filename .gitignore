@@ -1,6 +1,0 @@
-/build
-/dist
-/.cache
-
-target
-node_modules

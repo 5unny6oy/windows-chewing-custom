@@ -1,3 +1,0 @@
-EXPORTS
-  DllMain = chewing_tip_x64.DllMain
-  DllGetClassObject = chewing_tip_x64.DllGetClassObject
